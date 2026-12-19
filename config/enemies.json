@@ -1,0 +1,15 @@
+{
+  "scavenger": {
+    "id": "scavenger",
+    "name": "拾荒者",
+    "max_hp": 60,
+    "damage": 10,
+    "attack_range_tiles": 1,
+    "attack_cooldown_s": 1.0,
+    "move_speed_tps": 3.0,
+    "vision_range_tiles": 8,
+    "vision_cone_deg": 120,
+    "deaggro_range_tiles": 12,
+    "loot_table": "scavenger"
+  }
+}

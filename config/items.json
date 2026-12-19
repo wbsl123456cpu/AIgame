@@ -1,0 +1,38 @@
+{
+  "scrap": {
+    "id": "scrap",
+    "name": "废金属",
+    "weight_kg": 0.1,
+    "max_stack": 20,
+    "value": 50,
+    "usable": false,
+    "use": null
+  },
+  "medkit": {
+    "id": "medkit",
+    "name": "医疗包",
+    "weight_kg": 1.0,
+    "max_stack": 1,
+    "value": 300,
+    "usable": true,
+    "use": { "heal_hp": 50 }
+  },
+  "extract_key": {
+    "id": "extract_key",
+    "name": "撤离钥匙",
+    "weight_kg": 0.2,
+    "max_stack": 5,
+    "value": 100,
+    "usable": false,
+    "use": null
+  },
+  "goldbar": {
+    "id": "goldbar",
+    "name": "金条",
+    "weight_kg": 1.5,
+    "max_stack": 1,
+    "value": 2000,
+    "usable": false,
+    "use": null
+  }
+}

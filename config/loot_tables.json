@@ -1,0 +1,11 @@
+{
+  "crate": {
+    "rolls": 2,
+    "entries": [
+      { "item": "scrap", "weight": 55, "min": 1, "max": 3 },
+      { "item": "medkit", "weight": 20, "min": 1, "max": 1 },
+      { "item": "extract_key", "weight": 15, "min": 1, "max": 1 },
+      { "item": "goldbar", "weight": 10, "min": 1, "max": 1 }
+    ]
+  }
+}

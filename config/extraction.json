@@ -1,0 +1,6 @@
+{
+  "types": ["normal", "timed", "key"],
+  "extract_time_s": 3.0,
+  "timed_open_s": 60.0,
+  "key_item": "extract_key"
+}

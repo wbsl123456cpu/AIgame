@@ -30,7 +30,8 @@ jobs:
           sudo apt-get install -y --no-install-recommends \
             git zip unzip wget autoconf automake libtool pkg-config \
             zlib1g-dev cmake libffi-dev libssl-dev python3-venv
-          pip install buildozer cython python-for-android
+          pip install buildozer cython python-for-android \
+            sh jinja2 colorama appdirs toml six virtualenv pexpect packaging
 
       - name: Prepare Android SDK
         run: |
@@ -45,6 +46,17 @@ jobs:
           fi
           yes | "$SDK/tools/bin/sdkmanager" --sdk_root="$SDK" --licenses >/dev/null 2>&1 || true
           "$SDK/tools/bin/sdkmanager" --sdk_root="$SDK" "platform-tools" "build-tools;34.0.0" "platforms;android-33"
+
+      - name: Prepare p4a
+        run: |
+          P4A="$HOME/.buildozer/android/platform/python-for-android"
+          if [ ! -d "$P4A/.git" ]; then
+            git clone -b develop --single-branch --depth 1 \
+              https://github.com/kivy/python-for-android.git "$P4A"
+          fi
+          # buildozer 1.6.0 用正则从 setup.py 提取依赖，新版 p4a 写法不匹配会 IndexError。
+          # 补一行空列表定义使其匹配成功（依赖已由 pip 装好，提取结果只是空操作）。
+          grep -q '^install_reqs = \[\]$' "$P4A/setup.py" || printf '\ninstall_reqs = []\n' >> "$P4A/setup.py"
 
       - name: Build APK
         run: |

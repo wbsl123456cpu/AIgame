@@ -27,6 +27,8 @@ android.accept_sdk_license = True
 # build-tools;38.0.0-rc2 当“最新版”去装而失败。CI 里已预装好
 # build-tools 34.0.0 / platform-tools / platforms;android-33。
 android.skip_update = True
+# 用 p4a 的 develop 分支（master 太老、缺 aab 命令，会让 buildozer 直接报错）
+p4a.branch = develop
 
 [buildozer]
 log_level = 2

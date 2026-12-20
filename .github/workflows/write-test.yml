@@ -12,13 +12,19 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Test repo write
+        shell: bash
         run: |
-          OUT=$(git push "https://x-access-token:${{ github.token }}@github.com/wbsl123456cpu/AIgame.git" HEAD:write-test 2>&1); RC=$?
+          set +e
+          OUT=$(git push "https://x-access-token:${{ github.token }}@github.com/wbsl123456cpu/AIgame.git" HEAD:write-test 2>&1)
+          RC=$?
           M=${OUT//%/%25}; M=${M//$'\r'/%0D}
           echo "::notice title=write-test::rc=$RC | $M"
 
       - name: Test release create
+        shell: bash
         run: |
-          OUT=$(gh release create wtest-$(date +%s) --notes test 2>&1); RC=$?
+          set +e
+          OUT=$(gh release create wtest-$(date +%s) --notes test 2>&1)
+          RC=$?
           M=${OUT//%/%25}; M=${M//$'\r'/%0D}
           echo "::notice title=release-test::rc=$RC | $M"

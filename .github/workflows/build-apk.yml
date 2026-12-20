@@ -35,13 +35,16 @@ jobs:
 
       - name: Prepare Android SDK
         run: |
+          # 用 buildozer 同款老版 commandlinetools（6514223）：
+          # 新版 24.0 的 `sdkmanager --list` 输出格式变了，buildozer 解析不到 build-tools 会 IndexError
           SDK="$HOME/.buildozer/android/platform/android-sdk"
           mkdir -p "$SDK"
           if [ ! -f "$SDK/tools/bin/sdkmanager" ]; then
             cd "$SDK"
-            wget -q https://dl.google.com/android/repository/commandlinetools-linux-17093898_latest.zip -O ct.zip
+            wget -q https://dl.google.com/android/repository/commandlinetools-linux-6514223_latest.zip -O ct.zip
             unzip -q ct.zip
             rm ct.zip
+            # 6514223 解压后顶层就是 tools/（新版才是 cmdline-tools/）
             [ -d cmdline-tools ] && mv cmdline-tools tools
           fi
           yes | "$SDK/tools/bin/sdkmanager" --sdk_root="$SDK" --licenses >/dev/null 2>&1 || true

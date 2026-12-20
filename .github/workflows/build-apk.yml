@@ -73,10 +73,15 @@ jobs:
             s=${s//$'\r'/%0D}
             printf '%s' "$s"
           }
-          TAILMSG=$(grep -avE '^\s+(system-images|emulator|extras;|add-ons;|ndk;)' /tmp/buildozer.log | grep -avE '16 KB Page Size' | tail -n 50 | tr '\n' '\r')
-          echo "::error title=buildozer-log-tail::$(to_msg "$TAILMSG")"
           ERRMSG=$(grep -nE 'Traceback|Exception|Error|ERROR|error|Failed|failed' /tmp/buildozer.log | tail -n 25 | tr '\n' ' ')
           echo "::error title=buildozer-error-lines::$(to_msg "$ERRMSG")"
+          LNO=$(grep -n 'Traceback' /tmp/buildozer.log | tail -1 | cut -d: -f1)
+          if [ -n "$LNO" ]; then
+            TB=$(sed -n "${LNO},$((LNO+25))p" /tmp/buildozer.log | tr '\n' '\r')
+            echo "::error title=buildozer-traceback::$(to_msg "$TB")"
+          fi
+          RAW=$(tail -n 15 /tmp/buildozer.log | tr '\n' '\r')
+          echo "::error title=buildozer-log-end::$(to_msg "$RAW")"
 
       - name: Publish build log
         if: always()

@@ -49,7 +49,8 @@ jobs:
 
       - name: Prepare p4a
         run: |
-          P4A="$HOME/.buildozer/android/platform/python-for-android"
+          # 注意：buildozer 的 p4a 目录在「项目根/.buildozer/android/platform」下（不是 ~/.buildozer）
+          P4A="$GITHUB_WORKSPACE/.buildozer/android/platform/python-for-android"
           if [ ! -d "$P4A/.git" ]; then
             git clone -b develop --single-branch --depth 1 \
               https://github.com/kivy/python-for-android.git "$P4A"

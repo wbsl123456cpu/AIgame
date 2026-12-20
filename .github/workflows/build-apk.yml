@@ -51,6 +51,15 @@ jobs:
           set -o pipefail
           buildozer android debug 2>&1 | tee /tmp/buildozer.log
 
+      - name: Report build failure
+        if: failure()
+        run: |
+          MSG=$(tail -n 50 /tmp/buildozer.log)
+          MSG=${MSG//%/%25}
+          MSG=${MSG//$'\r'/%0D}
+          MSG=${MSG//$'\n'/%0A}
+          echo "::error title=buildozer-failure::$MSG"
+
       - name: Publish build log
         if: always()
         env:

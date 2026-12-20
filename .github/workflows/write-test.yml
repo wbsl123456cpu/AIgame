@@ -1,0 +1,24 @@
+name: Write permission test
+
+on:
+  push:
+    paths:
+      - .github/workflows/write-test.yml
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Test repo write
+        run: |
+          OUT=$(git push "https://x-access-token:${{ github.token }}@github.com/wbsl123456cpu/AIgame.git" HEAD:write-test 2>&1); RC=$?
+          M=${OUT//%/%25}; M=${M//$'\r'/%0D}
+          echo "::notice title=write-test::rc=$RC | $M"
+
+      - name: Test release create
+        run: |
+          OUT=$(gh release create wtest-$(date +%s) --notes test 2>&1); RC=$?
+          M=${OUT//%/%25}; M=${M//$'\r'/%0D}
+          echo "::notice title=release-test::rc=$RC | $M"

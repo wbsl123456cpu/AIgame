@@ -84,6 +84,11 @@ jobs:
             TB=$(sed -n "${LNO},$((LNO+25))p" /tmp/buildozer.log | tr '\n' '\r')
             echo "::error title=buildozer-traceback::$(to_msg "$TB")"
           fi
+          FNO=$(grep -n 'Buildozer failed to execute' /tmp/buildozer.log | head -1 | cut -d: -f1)
+          if [ -n "$FNO" ]; then
+            PRE=$(sed -n "$((FNO-25)),$((FNO-1))p" /tmp/buildozer.log | tr '\n' '\r')
+            echo "::error title=buildozer-before-fail::$(to_msg "$PRE")"
+          fi
           RAW=$(tail -n 15 /tmp/buildozer.log | tr '\n' '\r')
           echo "::error title=buildozer-log-end::$(to_msg "$RAW")"
 

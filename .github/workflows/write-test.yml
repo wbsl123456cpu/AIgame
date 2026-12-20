@@ -28,3 +28,5 @@ jobs:
           RC=$?
           M=${OUT//%/%25}; M=${M//$'\r'/%0D}
           echo "::notice title=release-test::rc=$RC | $M"
+
+# verify

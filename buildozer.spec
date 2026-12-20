@@ -23,6 +23,10 @@ android.archs = arm64-v8a
 android.api = 33
 android.minapi = 21
 android.accept_sdk_license = True
+# 跳过 buildozer 的 SDK 自动更新：它会把 Google 仓库里已下架的
+# build-tools;38.0.0-rc2 当“最新版”去装而失败。CI 里已预装好
+# build-tools 34.0.0 / platform-tools / platforms;android-33。
+android.skip_update = True
 
 [buildozer]
 log_level = 2

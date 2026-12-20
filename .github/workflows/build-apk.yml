@@ -36,10 +36,10 @@ jobs:
           mkdir -p "$SDK"
           if [ ! -f "$SDK/tools/bin/sdkmanager" ]; then
             cd "$SDK"
-            wget -q https://dl.google.com/android/repository/commandlinetools-linux-6514223_latest.zip -O ct.zip
+            wget -q https://dl.google.com/android/repository/commandlinetools-linux-17093898_latest.zip -O ct.zip
             unzip -q ct.zip
             rm ct.zip
-            mv cmdline-tools tools
+            [ -d cmdline-tools ] && mv cmdline-tools tools
           fi
           yes | "$SDK/tools/bin/sdkmanager" --sdk_root="$SDK" --licenses >/dev/null 2>&1 || true
           "$SDK/tools/bin/sdkmanager" --sdk_root="$SDK" "platform-tools" "build-tools;34.0.0" "platforms;android-33"

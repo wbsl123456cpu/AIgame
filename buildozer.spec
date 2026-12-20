@@ -8,8 +8,10 @@ source.exclude_dirs = tests,build,dist,__pycache__,.git,.github
 version = 0.1
 
 # 方案 A（默认，最稳）：用 p4a 自带的 pygame recipe（构建 pygame 2.1.0，非 pygame-ce）。
-# 本项目只用 pygame 核心 API，运行正常；字体已自带 assets/DejaVuSans.ttf。
-requirements = python3,pygame
+# 本项目只用 pygame 核心 API，运行正常；字体已自带 assets/font.ttf。
+# 注意：pygame 2.1.0 是老代码，跟 p4a 默认的 Python 3.14 不兼容，
+# 必须把 python3/hostpython3 固定在 3.11。
+requirements = python3==3.11.9,hostpython3==3.11.9,pygame
 
 # 方案 B（可选，真 pygame-ce）：取消下面两行注释，改用本地 recipe（见 p4a-recipes/）
 # requirements = python3,pygame-ce

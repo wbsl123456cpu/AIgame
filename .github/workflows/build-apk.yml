@@ -28,7 +28,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            git zip unzip wget autoconf automake libtool pkg-config \
+            git zip unzip wget autoconf automake libtool pkg-config autoconf-archive \
             zlib1g-dev cmake libffi-dev libssl-dev python3-venv
           pip install buildozer cython python-for-android \
             sh jinja2 colorama appdirs toml six virtualenv pexpect packaging
